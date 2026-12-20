@@ -1,0 +1,21 @@
+server:
+  address: 127.0.0.1        # local only; nothing is reachable from other machines
+  port: 8080
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  flyway:
+    locations: classpath:db/migration
+tracker:
+  # SQLite file lives outside the repo; override with TRACKER_DB_PATH
+  db-path: ${TRACKER_DB_PATH:${user.home}/.expense-tracker/expenses.db}
+  # G-DATA-05: keep every uploaded statement (content-addressed) so a parser fix can be re-run on the original; off by default (files are plaintext)
+  retain-statements: false
+
+springdoc:
+  api-docs:
+    path: /api/openapi      # under /api so the local-only guard covers it
+  swagger-ui:
+    enabled: false

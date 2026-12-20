@@ -1,0 +1,37 @@
+# --- secrets and local data: never commit ---
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+backups/
+
+# --- real statements: never commit (synthetic fixtures live under src/test/resources) ---
+*.pdf
+*.xls
+*.xlsx
+*.csv
+!backend/src/test/resources/**
+
+# --- personal notes / one-off scripts that contain real figures ---
+/plan.md
+/credit-card-import-plan.md
+/add_missing_sbi_txn.sql
+/local/
+/Claude outputs/
+
+# --- OS / editor noise ---
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# --- build output ---
+build/
+.gradle/
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/

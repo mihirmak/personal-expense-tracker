@@ -1,0 +1,6205 @@
+{
+  "components" : {
+    "schemas" : {
+      "AccountStatus" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "lastImportAt" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "needsReview" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "newestTransaction" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "kind", "lastImportAt", "name", "needsReview", "newestTransaction" ],
+        "type" : "object"
+      },
+      "AccountView" : {
+        "properties" : {
+          "balancePaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "displayName" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "institution" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "last4" : {
+            "type" : "string"
+          },
+          "lastStatementTo" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "balancePaise", "displayName", "id", "institution", "kind", "last4", "lastStatementTo" ],
+        "type" : "object"
+      },
+      "BackupInfo" : {
+        "properties" : {
+          "bytes" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "modifiedAt" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "bytes", "kind", "modifiedAt", "name" ],
+        "type" : "object"
+      },
+      "BankImportPreview" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "accountId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "alreadyImported" : {
+            "nullable" : true,
+            "type" : "boolean"
+          },
+          "bank" : {
+            "type" : "string"
+          },
+          "cardMeta" : {
+            "$ref" : "#/components/schemas/ImportCardMeta"
+          },
+          "checks" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Check"
+            },
+            "type" : "array"
+          },
+          "closingPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "fileFormat" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "fileName" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "openingPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "periodFrom" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "periodTo" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rows" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ImportRow"
+            },
+            "type" : "array"
+          },
+          "rowsDuplicate" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsFlagged" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsInserted" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsParsed" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "accountId", "alreadyImported", "bank", "cardMeta", "checks", "closingPaise", "fileFormat", "fileName", "id", "kind", "openingPaise", "periodFrom", "periodTo", "rows", "rowsDuplicate", "rowsFlagged", "rowsInserted", "rowsParsed", "status" ],
+        "type" : "object"
+      },
+      "BillCandidate" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "channel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "ignored" : {
+            "type" : "boolean"
+          },
+          "linkedTo" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillLink"
+            },
+            "type" : "array"
+          },
+          "payee" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "suggestedPeriod" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "amountPaise", "channel", "description", "id", "ignored", "linkedTo", "payee", "rawDescription", "suggestedPeriod", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "BillDeleted" : {
+        "properties" : {
+          "deleted" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "deleted" ],
+        "type" : "object"
+      },
+      "BillDetail" : {
+        "properties" : {
+          "candidates" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillCandidate"
+            },
+            "type" : "array"
+          },
+          "payments" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillPaymentView"
+            },
+            "type" : "array"
+          },
+          "periods" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillPeriodView"
+            },
+            "type" : "array"
+          },
+          "receiver" : {
+            "$ref" : "#/components/schemas/BillReceiverView"
+          }
+        },
+        "required" : [ "candidates", "payments", "periods", "receiver" ],
+        "type" : "object"
+      },
+      "BillDiscovery" : {
+        "properties" : {
+          "anchorMonth" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "counterpartyId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "dueDay" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "dueMonthOffset" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "frequency" : {
+            "type" : "string"
+          },
+          "lastDate" : {
+            "type" : "string"
+          },
+          "months" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "name" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "payments" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "steadyAmount" : {
+            "type" : "boolean"
+          },
+          "typicalPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "anchorMonth", "counterpartyId", "dueDay", "dueMonthOffset", "frequency", "lastDate", "months", "name", "payments", "steadyAmount", "typicalPaise" ],
+        "type" : "object"
+      },
+      "BillHintView" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "label" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "receiverId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "kind", "label", "receiverId", "value" ],
+        "type" : "object"
+      },
+      "BillLastPaid" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "date" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "date" ],
+        "type" : "object"
+      },
+      "BillLink" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "billId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "billName" : {
+            "type" : "string"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "period" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "billId", "billName", "method", "period" ],
+        "type" : "object"
+      },
+      "BillListItem" : {
+        "properties" : {
+          "lastPaid" : {
+            "$ref" : "#/components/schemas/BillLastPaid"
+          },
+          "missed" : {
+            "items" : {
+              "type" : "string"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "nextDue" : {
+            "$ref" : "#/components/schemas/BillNextDue"
+          },
+          "paid12mPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "paymentsCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "periods" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillPeriodView"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "state" : {
+            "type" : "string"
+          },
+          "typicalGapDays" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "lastPaid", "missed", "nextDue", "paid12mPaise", "paymentsCount", "periods", "state", "typicalGapDays" ],
+        "type" : "object"
+      },
+      "BillMatchResult" : {
+        "properties" : {
+          "reviewCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "reviewCount" ],
+        "type" : "object"
+      },
+      "BillNextDue" : {
+        "properties" : {
+          "dueDate" : {
+            "type" : "string"
+          },
+          "estimated" : {
+            "nullable" : true,
+            "type" : "boolean"
+          },
+          "label" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "paidPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "period" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "state" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "dueDate", "estimated", "label", "paidPaise", "period", "state" ],
+        "type" : "object"
+      },
+      "BillPayee" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "lastDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "payments" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "id", "lastDate", "name", "payments" ],
+        "type" : "object"
+      },
+      "BillPaymentView" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "channel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "payee" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "period" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sharedWith" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnAmountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnId" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "amountPaise", "channel", "description", "method", "payee", "period", "rawDescription", "sharedWith", "txnAmountPaise", "txnDate", "txnId" ],
+        "type" : "object"
+      },
+      "BillPeriodView" : {
+        "properties" : {
+          "dueDate" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "paidPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "period" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "dueDate", "label", "paidPaise", "period", "state" ],
+        "type" : "object"
+      },
+      "BillReceiverView" : {
+        "properties" : {
+          "billCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "hints" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillHintView"
+            },
+            "type" : "array"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "notes" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "billCount", "hints", "id", "name", "notes" ],
+        "type" : "object"
+      },
+      "BillReviewItem" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "channel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "ignored" : {
+            "type" : "boolean"
+          },
+          "linkedTo" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillLink"
+            },
+            "type" : "array"
+          },
+          "options" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillReviewOption"
+            },
+            "type" : "array"
+          },
+          "payee" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          },
+          "receivers" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillReviewReceiver"
+            },
+            "type" : "array"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "amountPaise", "channel", "description", "id", "ignored", "linkedTo", "options", "payee", "rawDescription", "reason", "receivers", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "BillReviewOption" : {
+        "properties" : {
+          "expectedPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "suggestedPeriod" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedPaise", "id", "name", "suggestedPeriod" ],
+        "type" : "object"
+      },
+      "BillReviewReceiver" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name" ],
+        "type" : "object"
+      },
+      "BillTxn" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "channel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "ignored" : {
+            "type" : "boolean"
+          },
+          "linkedTo" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillLink"
+            },
+            "type" : "array"
+          },
+          "payee" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "amountPaise", "channel", "description", "id", "ignored", "linkedTo", "payee", "rawDescription", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "BillsOverview" : {
+        "properties" : {
+          "bills" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillListItem"
+            },
+            "type" : "array"
+          },
+          "lastDataDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "receivers" : {
+            "items" : {
+              "$ref" : "#/components/schemas/BillReceiverView"
+            },
+            "type" : "array"
+          },
+          "reviewCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "summary" : {
+            "$ref" : "#/components/schemas/BillsSummary"
+          },
+          "today" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "bills", "lastDataDate", "receivers", "reviewCount", "summary", "today" ],
+        "type" : "object"
+      },
+      "BillsSummary" : {
+        "properties" : {
+          "dueThisMonthPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "overdueCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "overduePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "paidThisMonthPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "upcoming30Paise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "dueThisMonthPaise", "overdueCount", "overduePaise", "paidThisMonthPaise", "upcoming30Paise" ],
+        "type" : "object"
+      },
+      "Bounds" : {
+        "properties" : {
+          "firstDate" : {
+            "type" : "string"
+          },
+          "lastDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "firstDate", "lastDate" ],
+        "type" : "object"
+      },
+      "CardLinkCandidate" : {
+        "properties" : {
+          "card" : {
+            "type" : "string"
+          },
+          "dueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "last4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "statementDate" : {
+            "type" : "string"
+          },
+          "statementId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "unpaidPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "card", "dueDate", "last4", "statementDate", "statementId", "unpaidPaise" ],
+        "type" : "object"
+      },
+      "CardLinkPayment" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnId" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "amountPaise", "txnDate", "txnId" ],
+        "type" : "object"
+      },
+      "CardLinkRequest" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "retype" : {
+            "type" : "boolean"
+          },
+          "statementId" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "type" : "object"
+      },
+      "CardLinkStatement" : {
+        "properties" : {
+          "dueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "statementDate" : {
+            "type" : "string"
+          },
+          "totalDuePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "dueDate", "id", "statementDate", "totalDuePaise" ],
+        "type" : "object"
+      },
+      "CardLinkView" : {
+        "properties" : {
+          "candidates" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CardLinkCandidate"
+            },
+            "type" : "array"
+          },
+          "coveredPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "ignored" : {
+            "nullable" : true,
+            "type" : "boolean"
+          },
+          "isCardBill" : {
+            "nullable" : true,
+            "type" : "boolean"
+          },
+          "links" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CardPaymentLink"
+            },
+            "type" : "array"
+          },
+          "pairedCardRowId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "pairedPaymentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "payments" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CardLinkPayment"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "statement" : {
+            "$ref" : "#/components/schemas/CardLinkStatement"
+          },
+          "txnType" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "uncoveredPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "candidates", "coveredPaise", "ignored", "isCardBill", "links", "pairedCardRowId", "pairedPaymentId", "payments", "role", "statement", "txnType", "uncoveredPaise" ],
+        "type" : "object"
+      },
+      "CardPaymentLink" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "card" : {
+            "type" : "string"
+          },
+          "dueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "itemisedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "last4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "locked" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "statementDate" : {
+            "type" : "string"
+          },
+          "statementId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "totalDuePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "amountPaise", "card", "dueDate", "itemisedCount", "last4", "locked", "method", "statementDate", "statementId", "totalDuePaise" ],
+        "type" : "object"
+      },
+      "CardPaymentOption" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "remainingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "amountPaise", "description", "remainingPaise", "txnDate", "txnId", "txnType" ],
+        "type" : "object"
+      },
+      "CardReviewCandidate" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnId" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "amountPaise", "description", "txnDate", "txnId" ],
+        "type" : "object"
+      },
+      "CardReviewView" : {
+        "properties" : {
+          "candidates" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CardReviewCandidate"
+            },
+            "type" : "array"
+          },
+          "card" : {
+            "type" : "string"
+          },
+          "dueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "last4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "statementDate" : {
+            "type" : "string"
+          },
+          "statementId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "unpaidPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "candidates", "card", "dueDate", "last4", "statementDate", "statementId", "unpaidPaise" ],
+        "type" : "object"
+      },
+      "CardStatementPayment" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "creditedOn" : {
+            "type" : "string"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "paymentPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "settlesDate" : {
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnId" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "amountPaise", "creditedOn", "method", "paymentPaise", "settlesDate", "txnDate", "txnId" ],
+        "type" : "object"
+      },
+      "CardStatementView" : {
+        "properties" : {
+          "dueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "itemisedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "netChargesPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "payments" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CardStatementPayment"
+            },
+            "type" : "array"
+          },
+          "statementDate" : {
+            "type" : "string"
+          },
+          "statementId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "totalDuePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "unpaidPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "dueDate", "itemisedCount", "netChargesPaise", "payments", "statementDate", "statementId", "status", "totalDuePaise", "unpaidPaise" ],
+        "type" : "object"
+      },
+      "CardTxnView" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "category" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "category", "description", "direction", "id", "rawDescription", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "CardView" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "institution" : {
+            "type" : "string"
+          },
+          "last4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "statements" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CardStatementView"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "id", "institution", "last4", "name", "statements" ],
+        "type" : "object"
+      },
+      "CashEntry" : {
+        "properties" : {
+          "amount" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "type" : "string"
+          },
+          "clientRequestId" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "payee" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "Category" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "mine" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "kind", "mine", "name" ],
+        "type" : "object"
+      },
+      "CategoryTotal" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "count" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "parentCategory" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "category", "categoryId", "count", "parentCategory" ],
+        "type" : "object"
+      },
+      "CellRow" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "asOf" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "netPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          },
+          "valuePaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "amountPaise", "asOf", "category", "description", "direction", "id", "netPaise", "source", "txnDate", "txnType", "valuePaise" ],
+        "type" : "object"
+      },
+      "Check" : {
+        "properties" : {
+          "detail" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "ok" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "detail", "name", "ok" ],
+        "type" : "object"
+      },
+      "Company" : {
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "name" ],
+        "type" : "object"
+      },
+      "ContributionRequest" : {
+        "properties" : {
+          "accountId" : {
+            "type" : "string"
+          },
+          "amount" : {
+            "type" : "string"
+          },
+          "clientRequestId" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "CurrentYear" : {
+        "properties" : {
+          "accruedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "depositsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "fy" : {
+            "type" : "string"
+          },
+          "limitLeftPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "monthsElapsed" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "projectedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "accruedPaise", "depositsPaise", "fy", "limitLeftPaise", "monthsElapsed", "projectedPaise" ],
+        "type" : "object"
+      },
+      "Deleted" : {
+        "properties" : {
+          "deleted" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "deleted" ],
+        "type" : "object"
+      },
+      "DrillRow" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          },
+          "uncoveredPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "amountPaise", "category", "description", "direction", "id", "txnDate", "txnType", "uncoveredPaise" ],
+        "type" : "object"
+      },
+      "Edit" : {
+        "properties" : {
+          "editedAt" : {
+            "type" : "string"
+          },
+          "field" : {
+            "type" : "string"
+          },
+          "newValue" : {
+            "type" : "string"
+          },
+          "oldValue" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "editedAt", "field", "newValue", "oldValue" ],
+        "type" : "object"
+      },
+      "Entry" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "remainingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "amountPaise", "date", "description", "remainingPaise", "txnId" ],
+        "type" : "object"
+      },
+      "FlagRequest" : {
+        "properties" : {
+          "note" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "FlowTransaction" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investment" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "netPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          },
+          "uncoveredPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "amountPaise", "category", "description", "direction", "id", "investment", "netPaise", "txnDate", "txnType", "uncoveredPaise" ],
+        "type" : "object"
+      },
+      "FyRow" : {
+        "properties" : {
+          "closingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "complete" : {
+            "type" : "boolean"
+          },
+          "depositsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "end" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "expectedInterestPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "fy" : {
+            "type" : "string"
+          },
+          "impliedRateBps" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "interestBasePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "interestPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "limitLeftPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "lostToLateDepositsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "openingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "start" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "withdrawalsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "closingPaise", "complete", "depositsPaise", "end", "expectedInterestPaise", "fy", "impliedRateBps", "interestBasePaise", "interestPaise", "limitLeftPaise", "lostToLateDepositsPaise", "openingPaise", "start", "withdrawalsPaise" ],
+        "type" : "object"
+      },
+      "Holding" : {
+        "properties" : {
+          "fullyRedeemed" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "hasLedger" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "institution" : {
+            "type" : "string"
+          },
+          "interestRateBps" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investedPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "latestValueDate" : {
+            "type" : "string"
+          },
+          "latestValuePaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "maturityAmountPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "maturityDate" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "openedOn" : {
+            "type" : "string"
+          },
+          "principalPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "redeemedPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "refLast4" : {
+            "type" : "string"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "startDate" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "unpairedCount" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "fullyRedeemed", "hasLedger", "id", "institution", "interestRateBps", "investedPaise", "kind", "latestValueDate", "latestValuePaise", "maturityAmountPaise", "maturityDate", "name", "openedOn", "principalPaise", "redeemedPaise", "refLast4", "returnsPaise", "source", "startDate", "status", "unpairedCount" ],
+        "type" : "object"
+      },
+      "HoldingDetail" : {
+        "properties" : {
+          "companies" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Company"
+            },
+            "type" : "array"
+          },
+          "fullyRedeemed" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "hasLedger" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "institution" : {
+            "type" : "string"
+          },
+          "interestRateBps" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investedPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "latestValueDate" : {
+            "type" : "string"
+          },
+          "latestValuePaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "maturityAmountPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "maturityDate" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "openedOn" : {
+            "type" : "string"
+          },
+          "principalPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "redeemedPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "refLast4" : {
+            "type" : "string"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "startDate" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "unpairedCount" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "valuations" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Valuation"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "companies", "fullyRedeemed", "hasLedger", "id", "institution", "interestRateBps", "investedPaise", "kind", "latestValueDate", "latestValuePaise", "maturityAmountPaise", "maturityDate", "name", "openedOn", "principalPaise", "redeemedPaise", "refLast4", "returnsPaise", "source", "startDate", "status", "unpairedCount", "valuations" ],
+        "type" : "object"
+      },
+      "ImportCardMeta" : {
+        "properties" : {
+          "calcDuePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardMasked" : {
+            "type" : "string"
+          },
+          "creditLimitPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "creditsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "dueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "financePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "last4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "minDuePaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "openingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "purchasesPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "statementDate" : {
+            "type" : "string"
+          },
+          "totalDuePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "calcDuePaise", "cardMasked", "creditLimitPaise", "creditsPaise", "dueDate", "financePaise", "last4", "minDuePaise", "openingPaise", "purchasesPaise", "statementDate", "totalDuePaise" ],
+        "type" : "object"
+      },
+      "ImportHistoryRow" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "bank" : {
+            "type" : "string"
+          },
+          "committedAt" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "createdAt" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "fileFormat" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "fileName" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "periodFrom" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "periodTo" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rowsDuplicate" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsFlagged" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsInserted" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsParsed" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "bank", "committedAt", "createdAt", "fileFormat", "fileName", "id", "kind", "periodFrom", "periodTo", "rowsDuplicate", "rowsFlagged", "rowsInserted", "rowsParsed", "status" ],
+        "type" : "object"
+      },
+      "ImportPreview" : {
+        "oneOf" : [ {
+          "$ref" : "#/components/schemas/BankImportPreview"
+        }, {
+          "$ref" : "#/components/schemas/PpfImportPreview"
+        } ],
+        "type" : "object"
+      },
+      "ImportRow" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "balanceAfterPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "bankRef" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "cardholder" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "categoryId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "channel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "counterpartyBankIfsc" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "counterpartyName" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "counterpartyVpa" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "dedupeKey" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "duplicate" : {
+            "type" : "boolean"
+          },
+          "existingNarration" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "narrationDiffers" : {
+            "type" : "boolean"
+          },
+          "needsReview" : {
+            "type" : "boolean"
+          },
+          "overridden" : {
+            "items" : {
+              "type" : "string"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "recurring" : {
+            "type" : "boolean"
+          },
+          "suggestedBy" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "time" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          },
+          "upiNote" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "upiRrn" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "valueDate" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "balanceAfterPaise", "bankRef", "cardholder", "categoryId", "channel", "counterpartyBankIfsc", "counterpartyName", "counterpartyVpa", "dedupeKey", "description", "direction", "duplicate", "existingNarration", "investmentId", "narrationDiffers", "needsReview", "overridden", "rawDescription", "recurring", "suggestedBy", "time", "txnDate", "txnType", "upiNote", "upiRrn", "valueDate" ],
+        "type" : "object"
+      },
+      "LateDeposit" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "date" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "lostPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "rateBps" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "amountPaise", "date", "lostPaise", "rateBps" ],
+        "type" : "object"
+      },
+      "LinkInvestmentRequest" : {
+        "properties" : {
+          "ids" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "investmentId" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "LinkResult" : {
+        "properties" : {
+          "missing" : {
+            "items" : {
+              "format" : "int64",
+              "type" : "integer"
+            },
+            "type" : "array"
+          },
+          "notCounted" : {
+            "items" : {
+              "format" : "int64",
+              "type" : "integer"
+            },
+            "type" : "array"
+          },
+          "updated" : {
+            "items" : {
+              "format" : "int64",
+              "type" : "integer"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "missing", "notCounted", "updated" ],
+        "type" : "object"
+      },
+      "MatchResult" : {
+        "properties" : {
+          "paired" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "stillUnpaired" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "unpaired" : {
+            "items" : {
+              "$ref" : "#/components/schemas/TransactionView"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "paired", "stillUnpaired", "unpaired" ],
+        "type" : "object"
+      },
+      "MissingEntry" : {
+        "properties" : {
+          "accountId" : {
+            "type" : "string"
+          },
+          "amount" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "type" : "string"
+          },
+          "clientRequestId" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "payee" : {
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "MoneyFlowMonth" : {
+        "properties" : {
+          "cardBillsCoveredPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardBillsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardInvestedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardSpendPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "countedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "familyPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "incomePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "month" : {
+            "type" : "string"
+          },
+          "ppfInterestPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "redeemedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "selfInPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "selfOutPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "spendPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "totalCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "cardBillsCoveredPaise", "cardBillsPaise", "cardInvestedPaise", "cardSpendPaise", "countedCount", "familyPaise", "incomePaise", "investedPaise", "month", "ppfInterestPaise", "redeemedPaise", "returnsPaise", "selfInPaise", "selfOutPaise", "spendPaise", "totalCount" ],
+        "type" : "object"
+      },
+      "NewAccount" : {
+        "properties" : {
+          "displayName" : {
+            "type" : "string"
+          },
+          "institution" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "last4" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "NewCategory" : {
+        "properties" : {
+          "kind" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "NewHolding" : {
+        "properties" : {
+          "asOf" : {
+            "type" : "string"
+          },
+          "clientRequestId" : {
+            "type" : "string"
+          },
+          "currentValue" : {
+            "type" : "string"
+          },
+          "institution" : {
+            "type" : "string"
+          },
+          "interestRate" : {
+            "type" : "string"
+          },
+          "invested" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "maturityAmount" : {
+            "type" : "string"
+          },
+          "maturityDate" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "openedOn" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "Page" : {
+        "properties" : {
+          "flaggedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/TransactionView"
+            },
+            "type" : "array"
+          },
+          "total" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "flaggedCount", "items", "total" ],
+        "type" : "object"
+      },
+      "Pair" : {
+        "properties" : {
+          "investmentTxnId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "principalPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "investmentTxnId", "method", "principalPaise", "txnDate" ],
+        "type" : "object"
+      },
+      "PairItem" : {
+        "properties" : {
+          "investmentTxnId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "principal" : {
+            "type" : "object"
+          }
+        },
+        "type" : "object"
+      },
+      "PairRequest" : {
+        "properties" : {
+          "pairs" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PairItem"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "PeerRequest" : {
+        "properties" : {
+          "peerId" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "PeriodMonth" : {
+        "properties" : {
+          "cardBillsCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardBillsCoveredPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardBillsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "familyPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "incomeCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "incomePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "month" : {
+            "type" : "string"
+          },
+          "ppfInterestPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "redeemedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "spendCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "spendPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "totalCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "cardBillsCount", "cardBillsCoveredPaise", "cardBillsPaise", "familyPaise", "incomeCount", "incomePaise", "investedPaise", "month", "ppfInterestPaise", "redeemedPaise", "returnsPaise", "spendCount", "spendPaise", "totalCount" ],
+        "type" : "object"
+      },
+      "PeriodReport" : {
+        "properties" : {
+          "byMonth" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PeriodMonth"
+            },
+            "type" : "array"
+          },
+          "from" : {
+            "type" : "string"
+          },
+          "incomeByCategory" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CategoryTotal"
+            },
+            "type" : "array"
+          },
+          "spendByCategory" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CategoryTotal"
+            },
+            "type" : "array"
+          },
+          "to" : {
+            "type" : "string"
+          },
+          "totals" : {
+            "$ref" : "#/components/schemas/PeriodTotals"
+          }
+        },
+        "required" : [ "byMonth", "from", "incomeByCategory", "spendByCategory", "to", "totals" ],
+        "type" : "object"
+      },
+      "PeriodTotals" : {
+        "properties" : {
+          "cardBillsCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardBillsCoveredPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cardBillsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "familyPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "incomeCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "incomePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "ppfInterestPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "redeemedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "spendCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "spendPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "totalCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "cardBillsCount", "cardBillsCoveredPaise", "cardBillsPaise", "familyPaise", "incomeCount", "incomePaise", "investedPaise", "ppfInterestPaise", "redeemedPaise", "returnsPaise", "spendCount", "spendPaise", "totalCount" ],
+        "type" : "object"
+      },
+      "PpfBankOnlyRow" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "amountPaise", "description", "direction", "id", "status", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "PpfBankTxn" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "deletedAt" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "amountPaise", "deletedAt", "description", "id", "investmentId", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "PpfCandidate" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "accountLast4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "bankRef" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "daysApart" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "institution" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "linkedToHolding" : {
+            "type" : "boolean"
+          },
+          "refMatch" : {
+            "type" : "boolean"
+          },
+          "sameAccount" : {
+            "type" : "boolean"
+          },
+          "score" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "transferGroupId" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "accountLast4", "amountPaise", "bankRef", "daysApart", "description", "direction", "id", "institution", "investmentId", "linkedToHolding", "refMatch", "sameAccount", "score", "transferGroupId", "txnDate", "txnType" ],
+        "type" : "object"
+      },
+      "PpfHoldingOption" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "kind", "name" ],
+        "type" : "object"
+      },
+      "PpfHoldingRequest" : {
+        "properties" : {
+          "investmentId" : {
+            "type" : "object"
+          }
+        },
+        "type" : "object"
+      },
+      "PpfImportPreview" : {
+        "properties" : {
+          "accountLast4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "alreadyImported" : {
+            "nullable" : true,
+            "type" : "boolean"
+          },
+          "bank" : {
+            "type" : "string"
+          },
+          "checks" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Check"
+            },
+            "type" : "array"
+          },
+          "closingPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "fileName" : {
+            "type" : "string"
+          },
+          "holding" : {
+            "type" : "string"
+          },
+          "holdingOptions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PpfHoldingOption"
+            },
+            "type" : "array"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "interestRateBps" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "openDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "periodFrom" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "periodTo" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "rows" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PpfPreviewRow"
+            },
+            "type" : "array"
+          },
+          "rowsDuplicate" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsInserted" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rowsParsed" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "statementDate" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "accountLast4", "alreadyImported", "bank", "checks", "closingPaise", "fileName", "holding", "holdingOptions", "id", "interestRateBps", "investmentId", "kind", "openDate", "periodFrom", "periodTo", "rows", "rowsDuplicate", "rowsInserted", "rowsParsed", "statementDate", "status" ],
+        "type" : "object"
+      },
+      "PpfLedgerRow" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "balanceAfterPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "bankTxn" : {
+            "$ref" : "#/components/schemas/PpfBankTxn"
+          },
+          "candidates" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PpfCandidate"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "description" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "expectTxnType" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "matchLocked" : {
+            "type" : "boolean"
+          },
+          "matchMethod" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceAccountLast4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceBank" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceChannel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "status" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "balanceAfterPaise", "bankTxn", "candidates", "date", "description", "direction", "expectTxnType", "id", "kind", "matchLocked", "matchMethod", "sourceAccountLast4", "sourceBank", "sourceChannel", "status" ],
+        "type" : "object"
+      },
+      "PpfLinkRequest" : {
+        "properties" : {
+          "txnId" : {
+            "type" : "object"
+          }
+        },
+        "type" : "object"
+      },
+      "PpfOk" : {
+        "properties" : {
+          "ok" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "ok" ],
+        "type" : "object"
+      },
+      "PpfPreviewRow" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "balanceAfterPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "bankRef" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "duplicate" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "rawDescription" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceAccountLast4" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceBank" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceChannel" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "sourceRef" : {
+            "nullable" : true,
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "balanceAfterPaise", "bankRef", "date", "direction", "duplicate", "kind", "rawDescription", "sourceAccountLast4", "sourceBank", "sourceChannel", "sourceRef" ],
+        "type" : "object"
+      },
+      "PpfView" : {
+        "properties" : {
+          "asOf" : {
+            "nullable" : true,
+            "type" : "string"
+          },
+          "bankOnly" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PpfBankOnlyRow"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "counts" : {
+            "additionalProperties" : {
+              "format" : "int32",
+              "type" : "integer"
+            },
+            "nullable" : true,
+            "type" : "object"
+          },
+          "hasLedger" : {
+            "type" : "boolean"
+          },
+          "interestRateBps" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "ledger" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PpfLedgerRow"
+            },
+            "nullable" : true,
+            "type" : "array"
+          },
+          "summary" : {
+            "$ref" : "#/components/schemas/Summary"
+          }
+        },
+        "required" : [ "asOf", "bankOnly", "counts", "hasLedger", "interestRateBps", "ledger", "summary" ],
+        "type" : "object"
+      },
+      "Redemption" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "paired" : {
+            "type" : "boolean"
+          },
+          "pairs" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Pair"
+            },
+            "type" : "array"
+          },
+          "principalPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "description", "id", "investmentId", "paired", "pairs", "principalPaise", "returnsPaise", "txnDate" ],
+        "type" : "object"
+      },
+      "RedemptionDetail" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "entries" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Entry"
+            },
+            "type" : "array"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "paired" : {
+            "type" : "boolean"
+          },
+          "pairs" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Pair"
+            },
+            "type" : "array"
+          },
+          "principalPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "returnsPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "txnDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "description", "entries", "id", "investmentId", "paired", "pairs", "principalPaise", "returnsPaise", "txnDate" ],
+        "type" : "object"
+      },
+      "ReparseDiff" : {
+        "properties" : {
+          "identical" : {
+            "type" : "boolean"
+          },
+          "importId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "parserVersionNow" : {
+            "type" : "string"
+          },
+          "parserVersionThen" : {
+            "type" : "string"
+          },
+          "unchanged" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "wouldAdd" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ReparseRow"
+            },
+            "type" : "array"
+          },
+          "wouldRemove" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ReparseRow"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "identical", "importId", "parserVersionNow", "parserVersionThen", "unchanged", "wouldAdd", "wouldRemove" ],
+        "type" : "object"
+      },
+      "ReparseRow" : {
+        "properties" : {
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amountPaise", "description", "direction", "txnDate" ],
+        "type" : "object"
+      },
+      "RollbackImpact" : {
+        "properties" : {
+          "billLinks" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "canRollback" : {
+            "type" : "boolean"
+          },
+          "editedRows" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "fileName" : {
+            "type" : "string"
+          },
+          "importId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "rows" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "billLinks", "canRollback", "editedRows", "fileName", "importId", "rows" ],
+        "type" : "object"
+      },
+      "RollbackResult" : {
+        "properties" : {
+          "editedRowsRemoved" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "importId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "rowsRemoved" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "transfersUnlinked" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "editedRowsRemoved", "importId", "rowsRemoved", "transfersUnlinked" ],
+        "type" : "object"
+      },
+      "RuleCreated" : {
+        "properties" : {
+          "ruleId" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "ruleId" ],
+        "type" : "object"
+      },
+      "SanityRow" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "accountId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "closingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "inPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "investedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "matchesStatement" : {
+            "nullable" : true,
+            "type" : "boolean"
+          },
+          "month" : {
+            "type" : "string"
+          },
+          "openingPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "outPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "reconciles" : {
+            "type" : "boolean"
+          },
+          "redeemedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "selfInPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "selfOutPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "account", "accountId", "closingPaise", "inPaise", "investedPaise", "matchesStatement", "month", "openingPaise", "outPaise", "reconciles", "redeemedPaise", "selfInPaise", "selfOutPaise" ],
+        "type" : "object"
+      },
+      "StatusView" : {
+        "properties" : {
+          "accounts" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AccountStatus"
+            },
+            "type" : "array"
+          },
+          "dbBytes" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "lastBackup" : {
+            "$ref" : "#/components/schemas/BackupInfo"
+          },
+          "ocrAvailable" : {
+            "type" : "boolean"
+          },
+          "ok" : {
+            "type" : "boolean"
+          },
+          "schemaVersion" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "accounts", "dbBytes", "lastBackup", "ocrAvailable", "ok", "schemaVersion" ],
+        "type" : "object"
+      },
+      "Summary" : {
+        "properties" : {
+          "balancePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "currentYear" : {
+            "$ref" : "#/components/schemas/CurrentYear"
+          },
+          "depositedPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "interestPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "lateDeposits" : {
+            "items" : {
+              "$ref" : "#/components/schemas/LateDeposit"
+            },
+            "type" : "array"
+          },
+          "lostToLateDepositsPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "maturityDate" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "openDate" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "withdrawnPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "xirrPercent" : {
+            "format" : "double",
+            "nullable" : true,
+            "type" : "number"
+          },
+          "years" : {
+            "items" : {
+              "$ref" : "#/components/schemas/FyRow"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "balancePaise", "currentYear", "depositedPaise", "interestPaise", "lateDeposits", "lostToLateDepositsPaise", "maturityDate", "openDate", "withdrawnPaise", "xirrPercent", "years" ],
+        "type" : "object"
+      },
+      "TermsRequest" : {
+        "properties" : {
+          "interestRate" : {
+            "type" : "string"
+          },
+          "maturityAmount" : {
+            "type" : "string"
+          },
+          "maturityDate" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "TransactionDetail" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "accountId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "balanceAfterPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "bankRef" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "channel" : {
+            "type" : "string"
+          },
+          "counterpartyIfsc" : {
+            "type" : "string"
+          },
+          "counterpartyKind" : {
+            "type" : "string"
+          },
+          "counterpartyName" : {
+            "type" : "string"
+          },
+          "counterpartyVpa" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "edits" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Edit"
+            },
+            "type" : "array"
+          },
+          "flaggedAt" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "importId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investmentName" : {
+            "type" : "string"
+          },
+          "isRecurring" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "needsReview" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "overridden" : {
+            "type" : "string"
+          },
+          "peerAccount" : {
+            "type" : "string"
+          },
+          "peerId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rawDescription" : {
+            "type" : "string"
+          },
+          "reviewNote" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "transferGroupId" : {
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          },
+          "upiNote" : {
+            "type" : "string"
+          },
+          "upiRrn" : {
+            "type" : "string"
+          },
+          "valueDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "accountId", "amountPaise", "balanceAfterPaise", "bankRef", "category", "categoryId", "channel", "counterpartyIfsc", "counterpartyKind", "counterpartyName", "counterpartyVpa", "description", "direction", "edits", "flaggedAt", "id", "importId", "investmentId", "investmentName", "isRecurring", "needsReview", "overridden", "peerAccount", "peerId", "rawDescription", "reviewNote", "source", "transferGroupId", "txnDate", "txnType", "upiNote", "upiRrn", "valueDate" ],
+        "type" : "object"
+      },
+      "TransactionView" : {
+        "properties" : {
+          "account" : {
+            "type" : "string"
+          },
+          "accountId" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "amountPaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "balanceAfterPaise" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "bankRef" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "channel" : {
+            "type" : "string"
+          },
+          "counterpartyIfsc" : {
+            "type" : "string"
+          },
+          "counterpartyKind" : {
+            "type" : "string"
+          },
+          "counterpartyName" : {
+            "type" : "string"
+          },
+          "counterpartyVpa" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string"
+          },
+          "flaggedAt" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "importId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investmentId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "investmentName" : {
+            "type" : "string"
+          },
+          "isRecurring" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "needsReview" : {
+            "format" : "int32",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "overridden" : {
+            "type" : "string"
+          },
+          "peerAccount" : {
+            "type" : "string"
+          },
+          "peerId" : {
+            "format" : "int64",
+            "nullable" : true,
+            "type" : "integer"
+          },
+          "rawDescription" : {
+            "type" : "string"
+          },
+          "reviewNote" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "transferGroupId" : {
+            "type" : "string"
+          },
+          "txnDate" : {
+            "type" : "string"
+          },
+          "txnType" : {
+            "type" : "string"
+          },
+          "upiNote" : {
+            "type" : "string"
+          },
+          "upiRrn" : {
+            "type" : "string"
+          },
+          "valueDate" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "account", "accountId", "amountPaise", "balanceAfterPaise", "bankRef", "category", "categoryId", "channel", "counterpartyIfsc", "counterpartyKind", "counterpartyName", "counterpartyVpa", "description", "direction", "flaggedAt", "id", "importId", "investmentId", "investmentName", "isRecurring", "needsReview", "overridden", "peerAccount", "peerId", "rawDescription", "reviewNote", "source", "transferGroupId", "txnDate", "txnType", "upiNote", "upiRrn", "valueDate" ],
+        "type" : "object"
+      },
+      "UserView" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "ownNames" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name", "ownNames" ],
+        "type" : "object"
+      },
+      "Valuation" : {
+        "properties" : {
+          "asOf" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "valuePaise" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "asOf", "source", "valuePaise" ],
+        "type" : "object"
+      },
+      "ValuationRequest" : {
+        "properties" : {
+          "asOf" : {
+            "type" : "string"
+          },
+          "clientRequestId" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
+  },
+  "openapi" : "3.0.1",
+  "paths" : {
+    "/api/accounts" : {
+      "get" : {
+        "operationId" : "list_7",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AccountView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      },
+      "post" : {
+        "operationId" : "add_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewAccount"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "object"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      }
+    },
+    "/api/backup" : {
+      "post" : {
+        "operationId" : "backup",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "string"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "backup-controller" ]
+      }
+    },
+    "/api/backups" : {
+      "get" : {
+        "operationId" : "list_6",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/BackupInfo"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "backup-controller" ]
+      }
+    },
+    "/api/bill-hints/{id}" : {
+      "delete" : {
+        "operationId" : "deleteHint",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDeleted"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bill-receivers" : {
+      "post" : {
+        "operationId" : "createReceiverApi",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillReceiverView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bill-receivers/counterparties" : {
+      "get" : {
+        "operationId" : "counterparties",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "q",
+          "required" : false,
+          "schema" : {
+            "default" : "",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/BillPayee"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bill-receivers/{id}" : {
+      "delete" : {
+        "operationId" : "deleteReceiver",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDeleted"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      },
+      "patch" : {
+        "operationId" : "updateReceiver",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillReceiverView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bill-receivers/{id}/hints" : {
+      "post" : {
+        "operationId" : "addHint",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillReceiverView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bill-txns/{txnId}/automatic" : {
+      "post" : {
+        "operationId" : "automatic_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillTxn"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bill-txns/{txnId}/ignore" : {
+      "post" : {
+        "operationId" : "ignore",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillTxn"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bills" : {
+      "get" : {
+        "operationId" : "list_5",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillsOverview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      },
+      "post" : {
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bills/discover" : {
+      "get" : {
+        "operationId" : "discover",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/BillDiscovery"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bills/match" : {
+      "post" : {
+        "operationId" : "matchNow",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillMatchResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bills/review" : {
+      "get" : {
+        "operationId" : "review_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/BillReviewItem"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bills/{id}" : {
+      "delete" : {
+        "operationId" : "delete_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDeleted"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_5",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      },
+      "patch" : {
+        "operationId" : "update_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/bills/{id}/payments/{txnId}" : {
+      "delete" : {
+        "operationId" : "unlink_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      },
+      "put" : {
+        "operationId" : "link_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "bill-controller" ]
+      }
+    },
+    "/api/card-payments/match" : {
+      "post" : {
+        "operationId" : "match",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CardView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/card-payments/review" : {
+      "get" : {
+        "operationId" : "review",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CardReviewView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/card-statements/{id}/payment-options" : {
+      "get" : {
+        "operationId" : "paymentOptions",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "q",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "all",
+          "required" : false,
+          "schema" : {
+            "default" : false,
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CardPaymentOption"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/card-statements/{id}/transactions" : {
+      "get" : {
+        "operationId" : "statementTransactions",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CardTxnView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/cards" : {
+      "get" : {
+        "operationId" : "cards",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CardView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/cash" : {
+      "post" : {
+        "operationId" : "addCash",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CashEntry"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/categories" : {
+      "get" : {
+        "operationId" : "categories",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Category"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      },
+      "post" : {
+        "operationId" : "addCategory",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewCategory"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "object"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      }
+    },
+    "/api/categories/{id}" : {
+      "delete" : {
+        "operationId" : "deleteCategory",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "object"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      },
+      "patch" : {
+        "operationId" : "renameCategory",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewCategory"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "object"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "account-controller" ]
+      }
+    },
+    "/api/export" : {
+      "get" : {
+        "operationId" : "export",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "object"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "backup-controller" ]
+      }
+    },
+    "/api/imports" : {
+      "get" : {
+        "operationId" : "list_4",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ImportHistoryRow"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      },
+      "post" : {
+        "operationId" : "upload",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "password",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "accountId",
+          "required" : false,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "properties" : {
+                  "file" : {
+                    "format" : "binary",
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "file" ],
+                "type" : "object"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportPreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/imports/{id}" : {
+      "get" : {
+        "operationId" : "get_4",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BankImportPreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/imports/{id}/commit" : {
+      "post" : {
+        "operationId" : "commit_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportPreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/imports/{id}/reparse" : {
+      "post" : {
+        "operationId" : "reparse",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "password",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReparseDiff"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/imports/{id}/rollback" : {
+      "post" : {
+        "operationId" : "rollback",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RollbackResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/imports/{id}/rollback-impact" : {
+      "get" : {
+        "operationId" : "rollbackImpact",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RollbackImpact"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/imports/{id}/rows/{index}" : {
+      "patch" : {
+        "operationId" : "editRow",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "path",
+          "name" : "index",
+          "required" : true,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportRow"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "import-controller" ]
+      }
+    },
+    "/api/investments" : {
+      "get" : {
+        "operationId" : "list_2",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Holding"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      },
+      "post" : {
+        "operationId" : "add_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewHolding"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldingDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      }
+    },
+    "/api/investments/{id}" : {
+      "get" : {
+        "operationId" : "get_3",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldingDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      }
+    },
+    "/api/investments/{id}/cell/{kind}" : {
+      "get" : {
+        "operationId" : "cell",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "path",
+          "name" : "kind",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CellRow"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      }
+    },
+    "/api/investments/{id}/contributions" : {
+      "post" : {
+        "operationId" : "contribute",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ContributionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldingDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      }
+    },
+    "/api/investments/{id}/ppf" : {
+      "get" : {
+        "operationId" : "view",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      }
+    },
+    "/api/investments/{id}/redemptions" : {
+      "get" : {
+        "operationId" : "list_3",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Redemption"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "redemption-controller" ]
+      }
+    },
+    "/api/investments/{id}/terms" : {
+      "put" : {
+        "operationId" : "terms",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TermsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldingDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      }
+    },
+    "/api/investments/{id}/valuations" : {
+      "post" : {
+        "operationId" : "addValuation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ValuationRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HoldingDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "investment-controller" ]
+      }
+    },
+    "/api/money-flow" : {
+      "get" : {
+        "operationId" : "moneyFlow",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/MoneyFlowMonth"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/money-flow/{month}/{kind}" : {
+      "get" : {
+        "operationId" : "flowTransactions",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "month",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "kind",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/FlowTransaction"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/period-report" : {
+      "get" : {
+        "operationId" : "report",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PeriodReport"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "period-report-controller" ]
+      }
+    },
+    "/api/period-report/bounds" : {
+      "get" : {
+        "operationId" : "bounds",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Bounds"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "period-report-controller" ]
+      }
+    },
+    "/api/period-report/transactions" : {
+      "get" : {
+        "operationId" : "transactions",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "kind",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "categoryId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "month",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/DrillRow"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "period-report-controller" ]
+      }
+    },
+    "/api/ppf-entries/{id}/auto-match" : {
+      "post" : {
+        "operationId" : "auto",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfOk"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      }
+    },
+    "/api/ppf-entries/{id}/match" : {
+      "delete" : {
+        "operationId" : "unlink_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfOk"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      },
+      "put" : {
+        "operationId" : "link_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PpfLinkRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfOk"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      }
+    },
+    "/api/ppf-imports/{id}" : {
+      "get" : {
+        "operationId" : "get_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfImportPreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      },
+      "patch" : {
+        "operationId" : "setHolding",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PpfHoldingRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfImportPreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      }
+    },
+    "/api/ppf-imports/{id}/commit" : {
+      "post" : {
+        "operationId" : "commit",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PpfImportPreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ppf-controller" ]
+      }
+    },
+    "/api/redemptions/{txnId}" : {
+      "get" : {
+        "operationId" : "get_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RedemptionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "redemption-controller" ]
+      }
+    },
+    "/api/redemptions/{txnId}/pairs" : {
+      "delete" : {
+        "operationId" : "automatic_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RedemptionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "redemption-controller" ]
+      },
+      "put" : {
+        "operationId" : "pair",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "txnId",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PairRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RedemptionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "redemption-controller" ]
+      }
+    },
+    "/api/sanity" : {
+      "get" : {
+        "operationId" : "sanity",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/SanityRow"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/status" : {
+      "get" : {
+        "operationId" : "status",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StatusView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "status-controller" ]
+      }
+    },
+    "/api/transactions" : {
+      "get" : {
+        "operationId" : "list_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "q",
+          "required" : true,
+          "schema" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Page"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/by-ids" : {
+      "get" : {
+        "operationId" : "byIds",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "ids",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/TransactionView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/link-investment" : {
+      "post" : {
+        "operationId" : "linkInvestment",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LinkInvestmentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LinkResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/match-transfers" : {
+      "post" : {
+        "operationId" : "matchTransfers",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MatchResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/missing" : {
+      "post" : {
+        "operationId" : "addMissing",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MissingEntry"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/{id}" : {
+      "delete" : {
+        "operationId" : "delete",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Deleted"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      },
+      "get" : {
+        "operationId" : "get",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      },
+      "patch" : {
+        "operationId" : "patch",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "object"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/{id}/apply-to-counterparty" : {
+      "post" : {
+        "operationId" : "applyToCounterparty",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RuleCreated"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/{id}/card-link" : {
+      "delete" : {
+        "operationId" : "unlink",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CardLinkView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      },
+      "get" : {
+        "operationId" : "forTransaction",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CardLinkView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      },
+      "put" : {
+        "operationId" : "link",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CardLinkRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CardLinkView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/transactions/{id}/card-link/automatic" : {
+      "post" : {
+        "operationId" : "automatic",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CardLinkView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "card-controller" ]
+      }
+    },
+    "/api/transactions/{id}/flag" : {
+      "delete" : {
+        "operationId" : "resolveFlag",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      },
+      "put" : {
+        "operationId" : "flag",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FlagRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/{id}/transfer-candidates" : {
+      "get" : {
+        "operationId" : "transferCandidates",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "additionalProperties" : {
+                      "type" : "object"
+                    },
+                    "type" : "object"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/transactions/{id}/transfer-link" : {
+      "delete" : {
+        "operationId" : "unlinkTransfer",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      },
+      "post" : {
+        "operationId" : "linkTransfer",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PeerRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TransactionDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "transaction-controller" ]
+      }
+    },
+    "/api/users" : {
+      "get" : {
+        "operationId" : "list",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/UserView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "user-controller" ]
+      },
+      "post" : {
+        "operationId" : "add",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "string"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "user-controller" ]
+      }
+    },
+    "/api/users/demo" : {
+      "post" : {
+        "operationId" : "demo",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "user-controller" ]
+      }
+    },
+    "/api/users/{id}" : {
+      "patch" : {
+        "operationId" : "update",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "additionalProperties" : {
+                  "type" : "string"
+                },
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "user-controller" ]
+      }
+    }
+  }
+}

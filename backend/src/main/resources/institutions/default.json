@@ -1,0 +1,8 @@
+{
+  "fds": [
+    { "institution": "HDFC", "namePrefix": "HDFC FD ", "narrationPattern": "FD THROUGH MOBILE-(\\d+)" }
+  ],
+  "brokers": [
+    { "institution": "Zerodha", "name": "Zerodha", "keyword": "ZERODHA" }
+  ]
+}
